@@ -1,0 +1,104 @@
+{% extends 'employees/base.html' %}
+
+{% block title %}{{ employe.nom_complet }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4><i class="fas fa-user"></i> Informations de l'Employé</h4>
+            </div>
+            <div class="card-body">
+                <table class="table table-hover">
+                    <tr>
+                        <th width="30%">Matricule</th>
+                        <td>{{ employe.matricule }}</td>
+                    </tr>
+                    <tr>
+                        <th>Nom Complet</th>
+                        <td>{{ employe.nom_complet }}</td>
+                    </tr>
+                    <tr>
+                        <th>Genre</th>
+                        <td>{{ employe.get_genre_display }}</td>
+                    </tr>
+                    <tr>
+                        <th>Date de Naissance</th>
+                        <td>{{ employe.date_naissance|date:"d/m/Y" }}</td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td><a href="mailto:{{ employe.email }}">{{ employe.email }}</a></td>
+                    </tr>
+                    <tr>
+                        <th>Téléphone</th>
+                        <td><a href="tel:{{ employe.telephone }}">{{ employe.telephone }}</a></td>
+                    </tr>
+                    <tr>
+                        <th>Adresse</th>
+                        <td>{{ employe.adresse }}</td>
+                    </tr>
+                    <tr>
+                        <th>Département</th>
+                        <td><span class="badge bg-info">{{ employe.departement.nom }}</span></td>
+                    </tr>
+                    <tr>
+                        <th>Poste</th>
+                        <td>{{ employe.poste }}</td>
+                    </tr>
+                    <tr>
+                        <th>Date d'Embauche</th>
+                        <td>{{ employe.date_embauche|date:"d/m/Y" }}</td>
+                    </tr>
+                    <tr>
+                        <th>Salaire</th>
+                        <td>{{ employe.salaire }} HTG</td>
+                    </tr>
+                    <tr>
+                        <th>Statut</th>
+                        <td>
+                            {% if employe.statut == 'actif' %}
+                                <span class="badge bg-success">{{ employe.get_statut_display }}</span>
+                            {% elif employe.statut == 'conge' %}
+                                <span class="badge bg-warning">{{ employe.get_statut_display }}</span>
+                            {% elif employe.statut == 'suspendu' %}
+                                <span class="badge bg-danger">{{ employe.get_statut_display }}</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ employe.get_statut_display }}</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                </table>
+
+                <div class="d-flex gap-2 mt-3">
+                    <a href="{% url 'employe_list' %}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Retour
+                    </a>
+                    <a href="{% url 'employe_update' employe.pk %}" class="btn btn-warning">
+                        <i class="fas fa-edit"></i> Modifier
+                    </a>
+                    <a href="{% url 'employe_delete' employe.pk %}" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> Supprimer
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-secondary text-white">
+                <h5><i class="fas fa-chart-line"></i> Statistiques</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Département:</strong><br>{{ employe.departement.nom }}</p>
+                <p><strong>Employés dans ce département:</strong><br>{{ employe.departement.employes.count }}</p>
+                <hr>
+                <p class="text-muted"><small>Créé le: {{ employe.date_creation|date:"d/m/Y H:i" }}</small></p>
+                <p class="text-muted"><small>Modifié le: {{ employe.date_modification|date:"d/m/Y H:i" }}</small></p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
